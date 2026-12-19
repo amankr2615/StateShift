@@ -1,0 +1,15 @@
+train 6000 verified
+dev 288 verified
+test 960 verified
+all exact 246 / 960 pairs 59 / 480
+ambiguity exact 56 / 160 pairs 0 / 80
+approval exact 56 / 160 pairs 0 / 80
+condition exact 16 / 160 pairs 0 / 80
+copy exact 0 / 160 pairs 0 / 80
+domain exact 57 / 240 pairs 15 / 120
+long exact 50 / 240 pairs 13 / 120
+phrasing exact 80 / 240 pairs 17 / 120
+rollback exact 0 / 160 pairs 0 / 80
+scope exact 118 / 160 pairs 59 / 80
+standard exact 59 / 240 pairs 14 / 120
+invalid JSON/object keys 0 clarification F1 0.0
