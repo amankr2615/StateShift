@@ -18,6 +18,18 @@ Each synthetic English prompt contains three records and a sequence of edits. Th
 
 The AutoScientist input comes from the original pool. The separate adaptation output was not used for this run. The four training domains are meetings, trips, orders and tickets. Projects and parcels are held out. Approval, scope, rollback, ambiguity, conditional updates and copying each contribute 200 training examples.
 
+## AutoScientist training results
+
+AutoScientist reported a **91% win rate for the adapted Qwen3.5-2B model** and **9% for the base model**. Exact JSON accuracy on the separate 960-example benchmark remains unverified.
+
+| AutoScientist comparison | Training and validation loss |
+|---|---|
+| ![Base 9%, adapted 91%](win-rates.png) | ![Training and validation losses decline over 48 steps](train-eval-loss.png) |
+| **Learning rate** | **Gradient norm** |
+| ![Learning rate rises then decays](train-eval-learning-rate.png) | ![Gradient norm drops from about 7 to below 1](train-eval-gradient-norm.png) |
+
+Run `d0430206` used LoRA rank 16 and alpha 32 for two epochs. At step 48, the logged training loss was 0.01796 and validation loss was 0.02399. The last two charts retain the dashboard's generic Train/Loss legend. Their titles identify the plotted metrics.
+
 ## Reproduce the data checks
 
 Run in this directory with Python 3.11. The generator recreates the full synthetic pool and evaluation splits. The verifier compares the included training subset with the first 600 pair IDs in that pool.
